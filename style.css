@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap');
+
+html {
+  font-family: 'Inter', sans-serif;
+  font-size: 32px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background-image: url(./images/pattern-curve.svg);
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: contain;
+}
+
+.sliders {
+  max-width: 900px;
+  width: 100%;
+  position: relative;
+}
+
+/* slide */
+.slide {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  text-align: center;
+}
+
+/* text */
+.slider-text {
+  padding-top: 40px;
+  background-image: url(./images/pattern-quotes.svg);
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 80px;
+}
+
+.text {
+  font-size: .7rem;
+  line-height: 1rem;
+  font-weight: 300;
+  color: hsl(240, 38%, 20%);
+}
+
+.author-text {
+  margin-top: 20px;
+  font-size: .5rem;
+  font-weight: 700;
+  color: hsl(240, 38%, 20%);
+}
+
+.author-text span {
+  display: block;
+  font-weight: 500;
+  color: hsl(240, 18%, 77%);
+}
+
+/* image */
+.slider-image {
+  padding: 40px;
+  background-image: url(./images/pattern-bg.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.slider-image img {
+  width: 300px;
+}
+
+/* buttons */
+.button {
+  position: absolute;
+  top: 315px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 45px;
+  background: white;
+  border-radius: 50px;
+  box-shadow: -20px 12px 20px hsla(240, 18%, 77%, 0.5);
+  overflow: hidden;
+}
+
+.first-slider,
+.second-slider {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.first-slider {
+  left: 0;
+}
+
+.second-slider {
+  right: 0;
+}
+
+.first-slider::after,
+.second-slider::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.first-slider::after {
+  background-image: url(./images/icon-prev.svg);
+}
+
+.second-slider::after {
+  background-image: url(./images/icon-next.svg);
+}
+
+/* desktop */
+@media (min-width: 768px) {
+  .slide {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .slider-text {
+    background-position: left top;
+  }
+
+  .slider-image {
+    margin-left: -100px;
+    z-index: -1;
+  }
+
+  .slider-image img {
+    width: 400px;
+  }
+
+  .button {
+    left: calc(100% - 400px);
+    top: 415px;
+    transform: none;
+  }
+}
